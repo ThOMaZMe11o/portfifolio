@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-paper: #f5f3ee;
+  --color-surface: #ffffff;
+  --color-ink: #17161b;
+  --color-muted: #5c5a63;
+  --color-line: #e2ded5;
+  --color-accent: #ff5a1f;
+  --color-accent-ink: #b5380a;
+  --color-accent-soft: #ffe8de;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-paper: #111013;
+    --color-surface: #19181c;
+    --color-ink: #f1eee8;
+    --color-muted: #a3a0a9;
+    --color-line: #2b2930;
+    --color-accent: #ff6a35;
+    --color-accent-ink: #ff8f63;
+    --color-accent-soft: #2c1910;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: #17161b;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(var(--color-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, black 20%, transparent 75%);
+}
+
+.page-enter {
+  animation: page-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .page-enter {
+    animation: none;
+  }
+}
