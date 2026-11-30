@@ -1,5 +1,16 @@
 import { useParams } from 'react-router'
-import { BackLink, Detail, Gallery, Highlight, List, MetaItem, NextLink } from '../components/detail.tsx'
+import {
+  BackLink,
+  Deliveries,
+  Detail,
+  Gallery,
+  Highlight,
+  List,
+  MetaItem,
+  NextLink,
+  SkillCards,
+  Timeline,
+} from '../components/detail.tsx'
 import { ArrowUpRightIcon, GithubIcon } from '../components/Icons.tsx'
 import { ProjectCover } from '../components/ProjectCard.tsx'
 import { Container, Eyebrow, Tag } from '../components/ui.tsx'
@@ -71,9 +82,38 @@ function ProjetoDetalhe() {
             <p className="text-pretty text-muted">{project.methodology}</p>
           </Detail>
 
-          <Detail title="Minha contribuição">
-            <List items={project.contributions} marker="→" />
+          <Detail title={project.deliveries ? 'Minha participação' : 'Minha contribuição'}>
+            {project.role && <p className="mb-8 text-pretty text-muted">{project.role}</p>}
+            {project.deliveries ? (
+              <Deliveries items={project.deliveries} />
+            ) : (
+              <List items={project.contributions} marker="→" />
+            )}
           </Detail>
+
+          {project.evolution && (
+            <Detail title="Minha evolução">
+              <Timeline steps={project.evolution} />
+            </Detail>
+          )}
+
+          {project.hardSkills && (
+            <Detail title="Hard skills na prática">
+              <SkillCards skills={project.hardSkills} />
+            </Detail>
+          )}
+
+          {project.softSkills && (
+            <Detail title="Soft skills na prática">
+              <SkillCards skills={project.softSkills} />
+            </Detail>
+          )}
+
+          {project.collaboration && (
+            <Detail title="Colaboração com a equipe">
+              <List items={project.collaboration} marker="→" />
+            </Detail>
+          )}
 
           <Detail title="Desafios técnicos">
             <List items={project.challenges} />

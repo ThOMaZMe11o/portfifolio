@@ -86,6 +86,30 @@ export type SoftSkill = {
   description: string
 }
 
+/** Entrega sua no projeto e o resultado que ela trouxe. */
+export type Delivery = {
+  title: string
+  description: string
+  result: string
+}
+
+/** Uma etapa (ex.: sprint) da sua evolução no projeto. */
+export type EvolutionStep = {
+  stage: string
+  period: string
+  title: string
+  description: string
+  learning: string
+}
+
+/** Habilidade (hard ou soft) aplicada no projeto. */
+export type AppliedSkill = {
+  name: string
+  usage: string
+  result: string
+  learning: string
+}
+
 export type Project = {
   slug: string
   name: string
@@ -100,6 +124,18 @@ export type Project = {
   technologies: string[]
   /** O que você fez pessoalmente no projeto. */
   contributions: string[]
+  /** Seu papel na equipe (opcional). */
+  role?: string
+  /** Entregas detalhadas. Quando existe, aparece no lugar de "contributions" (opcional). */
+  deliveries?: Delivery[]
+  /** Linha do tempo da sua evolução (opcional). */
+  evolution?: EvolutionStep[]
+  /** Habilidades técnicas aplicadas no projeto (opcional). */
+  hardSkills?: AppliedSkill[]
+  /** Habilidades comportamentais aplicadas no projeto (opcional). */
+  softSkills?: AppliedSkill[]
+  /** Como você colaborou com a equipe (opcional). */
+  collaboration?: string[]
   challenges: string[]
   results: string[]
   repository?: string
@@ -297,20 +333,184 @@ export const projects: Project[] = [
     solution:
       'Sistema que importa a planilha de manifesto da transportadora e mostra em uma tela as viagens por motorista, quem está disponível e o retorno financeiro de cada operação.',
     methodology:
-      'Scrum em três sprints, com backlog priorizado em user stories, estimativas por planning poker, Definition of Ready/Done, Github Flow e pull requests revisados pela equipe no Jira.',
+      'Scrum em três sprints, com backlog priorizado em user stories, estimativas por planning poker e Definition of Ready/Done. As tarefas ficavam no Jira e o código seguia o Github Flow, com aprovação de pelo menos um colega prevista para cada pull request. Ao fim de cada sprint, a retrospectiva registrava o que funcionou e o que precisava melhorar.',
     technologies: ['React 19', 'TypeScript', 'Tailwind CSS', 'Java 21', 'Spring Boot', 'PostgreSQL', 'Docker'],
     contributions: [
       'Dashboard de ponta a ponta: consultas agregadas, endpoint GET /dashboard com filtro de período e cards no front com dados reais.',
       'Filtro de viagens e tela inicial de Viagens com React Router.',
       'Reorganização do backend em Gradle multi-projeto, com pastas por funcionalidade.',
     ],
+    role: 'Fui um dos desenvolvedores de uma equipe de sete pessoas, que incluía Product Owner e Scrum Master. Atuei como full-stack nas três sprints: comecei pelas primeiras telas e terminei entregando funcionalidades completas, do banco de dados à interface.',
+    deliveries: [
+      {
+        title: 'Dashboard com dados reais',
+        description:
+          'Criei as consultas SQL agregadas, o endpoint GET /dashboard com filtro de período e a integração com a tela em React, incluindo os estados de carregamento, erro e período sem dados.',
+        result:
+          'Os dados fictícios deram lugar a 11 indicadores calculados a partir das viagens importadas, como rentabilidade, custo, margem e destino mais rentável.',
+      },
+      {
+        title: 'Tela e filtros de viagens',
+        description:
+          'Montei a estrutura inicial da tela, o roteamento com React Router e o endpoint com filtros combináveis por destino, status, faixa de frete e mês. Depois, levei para a tela o filtro de período do dashboard.',
+        result:
+          'A API cruza vários critérios em uma única consulta, e a navegação entre períodos passou a seguir o mesmo padrão nas duas telas.',
+      },
+      {
+        title: 'Rentabilidade por tipo de veículo',
+        description:
+          'Desenvolvi o cálculo mensal no backend e o gráfico no dashboard, com os valores negativos em destaque e acesso restrito ao gestor.',
+        result: 'O gestor compara os tipos de veículo e identifica quais tiveram rentabilidade negativa no mês.',
+      },
+      {
+        title: 'Gestão de usuários',
+        description:
+          'Fiz o cadastro, a listagem e a ativação de usuários no serviço de autenticação, além da tela de administração exclusiva do gestor.',
+        result:
+          'O gestor administra os acessos pela própria plataforma, e usuários desativados não conseguem fazer login.',
+      },
+      {
+        title: 'Visão da frota',
+        description:
+          'Criei os endpoints de listagem e resumo dos veículos e a interface com indicadores, gráficos, busca, filtro por tipo e paginação.',
+        result: 'Os dados da frota ficaram reunidos em um só lugar, em um layout que também se adapta ao celular.',
+      },
+      {
+        title: 'Organização do backend',
+        description:
+          'Ajustei a configuração Gradle multi-projeto e organizei as pastas dos microsserviços por funcionalidade.',
+        result:
+          'O código de cada funcionalidade ficou agrupado, e os microsserviços passaram a seguir uma organização comum.',
+      },
+    ],
+    evolution: [
+      {
+        stage: 'Sprint 1',
+        period: '07/09 – 27/09',
+        title: 'Construindo a base',
+        description:
+          'Desenvolvi a estrutura do dashboard a partir do Figma, a tela inicial de viagens e o endpoint de filtros, e reorganizei o backend. A integração do dashboard, que estava comigo, ficou parcial: parte da tela ainda usava dados fictícios.',
+        learning:
+          'Uma tela pronta não é uma funcionalidade pronta. A integração precisa entrar no planejamento desde o início, em tarefas menores.',
+      },
+      {
+        stage: 'Sprint 2',
+        period: '05/10 – 25/10',
+        title: 'Da pendência à entrega completa',
+        description:
+          'Retomei o dashboard e conectei banco, API e interface. Comecei pelas consultas e pelo contrato da API, depois integrei a tela e escrevi testes. Também corrigi a regra de custo usada na rentabilidade.',
+        learning:
+          'Definir o contrato da API antes da tela facilita a integração. E um indicador só é útil quando a regra de negócio por trás dele está certa.',
+      },
+      {
+        stage: 'Sprint 3',
+        period: '02/11 – 22/11',
+        title: 'Mais autonomia de ponta a ponta',
+        description:
+          'Desenvolvi o backend e o frontend da rentabilidade por tipo de veículo, da gestão de usuários e da visão da frota. Também trabalhei no modo escuro e, na reta final, corrigi erros surgidos na integração do código.',
+        learning:
+          'Passei a pensar na funcionalidade inteira, incluindo permissões, validações, erros e responsividade. Também vi que integrar cedo evita o acúmulo de correções no fim da sprint.',
+      },
+    ],
+    hardSkills: [
+      {
+        name: 'Java e Spring Boot',
+        usage:
+          'Criei endpoints REST com responsabilidades separadas em camadas, validação dos dados e respostas de erro claras. Nos filtros de viagens, usei uma Specification do Spring Data JPA para cada critério.',
+        result:
+          'As APIs que desenvolvi atendem às telas de dashboard, viagens, usuários e frota, e dá para criar novos filtros de viagens sem alterar os existentes.',
+        learning: 'Separar responsabilidades e planejar também os cenários de erro, não só o caminho ideal.',
+      },
+      {
+        name: 'SQL e PostgreSQL',
+        usage:
+          'Escrevi consultas agregadas por período, veículo e destino, tratando campos vazios, e evoluí o banco com migrations do Flyway.',
+        result:
+          'No dashboard, os totais vêm somados do banco, e registros sem motorista ou veículo não distorcem as contagens.',
+        learning: 'Diferenciar a ausência de um dado de um zero real, porque isso muda a leitura do indicador.',
+      },
+      {
+        name: 'React e TypeScript',
+        usage:
+          'Desenvolvi telas, gráficos e filtros integrados à API, com tipos que seguem as respostas do backend. O filtro de período virou um recurso compartilhado entre telas.',
+        result:
+          'O dashboard e a tela de viagens passaram a usar o mesmo filtro, e o dashboard se atualiza após a importação do manifesto.',
+        learning: 'Reaproveitar componentes e tratar carregamento, erro e falta de dados como parte da interface.',
+      },
+      {
+        name: 'Segurança e controle de acesso',
+        usage:
+          'Na gestão de usuários, usei Spring Security com o JWT do login para restringir o acesso ao gestor e BCrypt para proteger as senhas.',
+        result: 'As permissões são verificadas no servidor, e a listagem de usuários não expõe senhas nem hashes.',
+        learning:
+          'Esconder um botão não protege uma funcionalidade: a permissão também precisa ser validada no backend.',
+      },
+      {
+        name: 'Testes automatizados',
+        usage:
+          'Escrevi testes de serviços e endpoints com JUnit e Mockito, de consultas com Testcontainers e PostgreSQL, e de funções e serviços do frontend.',
+        result:
+          'Criei cenários de teste para cálculos, filtros, permissões e situações como campos vazios, datas inválidas e falhas de rede.',
+        learning:
+          'Escrever testes junto com a funcionalidade me ajuda a enxergar cenários que eu poderia deixar passar.',
+      },
+      {
+        name: 'Git e Github Flow',
+        usage:
+          'Trabalhei com branches, commits padronizados e pull requests, relacionando boa parte dos commits às tarefas do Jira.',
+        result:
+          'O histórico mostra o que mudou e, em várias das alterações mais complexas, também o motivo das decisões.',
+        learning: 'Commits bem descritos facilitam o entendimento e a manutenção do código.',
+      },
+    ],
+    softSkills: [
+      {
+        name: 'Responsabilidade',
+        usage: 'Na sprint 2, retomei a integração do dashboard, que havia ficado parcial na sprint anterior.',
+        result: 'A pendência foi resolvida, e o dashboard passou a exibir dados reais.',
+        learning: 'Deixar uma pendência visível e dividi-la em etapas é o primeiro passo para resolvê-la.',
+      },
+      {
+        name: 'Pensamento analítico',
+        usage:
+          'Ao revisar o custo das viagens, conferi a composição do Vale frete em 5.162 linhas das planilhas. O cálculo do dashboard deixava de fora diárias, adicionais e descontos.',
+        result:
+          'Corrigi a regra no dashboard, nas viagens e nos motoristas, e a rentabilidade passou a usar o custo completo.',
+        learning: 'Validar a regra com dados reais antes de confiar no número que aparece na tela.',
+      },
+      {
+        name: 'Adaptabilidade',
+        usage:
+          'Quando comecei a API do dashboard, o cliente ainda não havia confirmado os indicadores e não havia dados de custo. Por isso, previ esses campos no contrato e os deixei sem valor, em vez de exibir um zero enganoso.',
+        result:
+          'O trabalho avançou mesmo com essas indefinições, e os indicadores de custo foram incluídos na mesma sprint.',
+        learning: 'Avançar com o que já está definido e deixar claro o que ainda falta, sem inventar respostas.',
+      },
+      {
+        name: 'Comunicação',
+        usage:
+          'Registrei decisões técnicas nos commits e atualizei a documentação das sprints 1 e 2, incluindo tarefas, critérios de aceite, DoR e DoD.',
+        result: 'A documentação passou a ter um registro mais completo das tarefas e dos critérios de entrega.',
+        learning:
+          'Documentar também é colaborar: o contexto precisa estar disponível para quem vai continuar o trabalho.',
+      },
+    ],
+    collaboration: [
+      'Integrei pull requests de colegas, como os ajustes na tela de motoristas, a ocultação de valores para operadores e uma alteração no endpoint dos filtros do ranking.',
+      'Corrigi erros que impediam a compilação do serviço operacional, um deles após a integração do ranking de motoristas.',
+      'Trabalhei em coautoria com dois colegas para unir os uploads de manifesto e de veículos em um único modal.',
+      'Reaproveitei no dashboard a regra de utilização de motoristas que já existia no projeto, para não duplicar o cálculo.',
+    ],
     challenges: [
       'Importar a planilha de manifesto e transformá-la em dados consultáveis por motorista, período e operação.',
       'Calcular indicadores agregados (viagens, disponibilidade, rentabilidade) e expô-los em um endpoint com filtro de período.',
+      'Corrigir a regra de custo para que o dashboard, as viagens e os motoristas usassem a mesma base no cálculo da rentabilidade.',
     ],
     results: [
       'Três sprints concluídas, cada uma com documentação e vídeo de demonstração.',
       'Dashboard funcionando com dados reais importados do manifesto.',
+      'Viagens, disponibilidade e rentabilidade dos motoristas reunidas em uma única plataforma.',
+      'Acesso separado por perfil, com áreas e dados exclusivos para o gestor.',
     ],
     repository: 'https://github.com/OmniDevsOficial/API-Logistica',
     links: [{ label: 'Vídeo da sprint 3', href: 'https://www.youtube.com/watch?v=ub_1o-uZBoA' }],
