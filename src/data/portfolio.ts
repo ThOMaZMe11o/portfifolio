@@ -466,33 +466,38 @@ export const projects: Project[] = [
     softSkills: [
       {
         name: 'Responsabilidade',
-        usage: 'Na sprint 2, retomei a integração do dashboard, que havia ficado parcial na sprint anterior.',
-        result: 'A pendência foi resolvida, e o dashboard passou a exibir dados reais.',
-        learning: 'Deixar uma pendência visível e dividi-la em etapas é o primeiro passo para resolvê-la.',
-      },
-      {
-        name: 'Pensamento analítico',
         usage:
-          'Ao revisar o custo das viagens, conferi a composição do Vale frete em 5.162 linhas das planilhas. O cálculo do dashboard deixava de fora diárias, adicionais e descontos.',
+          'Uma entrega que estava comigo ficou incompleta na sprint 1. Em vez de deixá-la de lado, reconheci que ainda era um compromisso meu com a equipe e a retomei na sprint seguinte.',
         result:
-          'Corrigi a regra no dashboard, nas viagens e nos motoristas, e a rentabilidade passou a usar o custo completo.',
-        learning: 'Validar a regra com dados reais antes de confiar no número que aparece na tela.',
-      },
-      {
-        name: 'Adaptabilidade',
-        usage:
-          'Quando comecei a API do dashboard, o cliente ainda não havia confirmado os indicadores e não havia dados de custo. Por isso, previ esses campos no contrato e os deixei sem valor, em vez de exibir um zero enganoso.',
-        result:
-          'O trabalho avançou mesmo com essas indefinições, e os indicadores de custo foram incluídos na mesma sprint.',
-        learning: 'Avançar com o que já está definido e deixar claro o que ainda falta, sem inventar respostas.',
+          'Cumpri o que havia assumido, e a equipe pôde encerrar a sprint 2 com essa pendência resolvida.',
+        learning:
+          'Ter responsabilidade não é acertar tudo de primeira. É reconhecer o que faltou, sem procurar desculpas, e ir até o fim com o que assumi.',
       },
       {
         name: 'Comunicação',
         usage:
-          'Registrei decisões técnicas nos commits e atualizei a documentação das sprints 1 e 2, incluindo tarefas, critérios de aceite, DoR e DoD.',
-        result: 'A documentação passou a ter um registro mais completo das tarefas e dos critérios de entrega.',
+          'Procurei não guardar só para mim o que sabia sobre o trabalho. Expliquei por escrito os motivos de várias decisões e ajudei a atualizar a documentação da equipe, pensando em quem a leria depois.',
+        result:
+          'Os colegas puderam consultar o que foi feito e o que se esperava das entregas, sem depender apenas de mim para ter essas informações.',
         learning:
-          'Documentar também é colaborar: o contexto precisa estar disponível para quem vai continuar o trabalho.',
+          'Passei a me colocar no lugar de quem não acompanhou o que fiz. O que é óbvio para mim pode não ser para o outro, por isso preciso ser claro e compartilhar o contexto.',
+      },
+      {
+        name: 'Proatividade',
+        usage:
+          'Procurei não esperar que tudo chegasse até mim. Além de cuidar das minhas entregas, prestei atenção ao que o projeto precisava e tomei a iniciativa de ajudar, inclusive com a documentação e com problemas que surgiam ao juntar o trabalho de todos.',
+        result: 'Contribuí além das minhas próprias entregas e ajudei a equipe a seguir em frente.',
+        learning:
+          'Ser proativo é perceber uma necessidade e se dispor a ajudar, sem esperar que alguém peça. Essa atitude também me fez sentir mais parte do projeto.',
+      },
+      {
+        name: 'Trabalho em equipe e colaboração',
+        usage:
+          'Procurei ver o projeto como um trabalho de todos, e não apenas a soma das partes de cada um. Construí uma das entregas com dois colegas e ajudei a reunir o trabalho de outros integrantes.',
+        result:
+          'Contribuí para que o esforço de diferentes pessoas se transformasse em uma entrega única da equipe.',
+        learning:
+          'O objetivo da equipe vem antes do resultado individual. Colaborar é oferecer ajuda, aceitar contribuições e valorizar o trabalho dos colegas.',
       },
     ],
     collaboration: [
